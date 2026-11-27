@@ -1,0 +1,15 @@
+--- a/powerd/system/dbus_wrapper_stub.cc
++++ b/powerd/system/dbus_wrapper_stub.cc
+@@ -267,10 +267,10 @@
+     const std::string& signal_name,
+     const google::protobuf::MessageLite& protobuf) {
+   std::string serialized_data;
+-  protobuf.SerializeToString(&serialized_data);
++  (void)protobuf.SerializeToString(&serialized_data);
+   sent_signals_.emplace_back(
+       SignalInfo{signal_name, std::unique_ptr<dbus::Signal>(),
+-                 protobuf.GetTypeName(), serialized_data});
++                 std::string(protobuf.GetTypeName()), serialized_data});
+ }
+ 
+ std::unique_ptr<dbus::Response> DBusWrapperStub::CallMethodSync(
